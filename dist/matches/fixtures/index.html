@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=86dbc232">
   
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script type="module" src="/assets/main.js"></script>
@@ -293,9 +293,22 @@
   
   <h2 class="section-heading__title" id="fixtures-title"><span class="section-heading__en" lang="en">Upcoming</span><span class="section-heading__ja">開催予定の試合</span></h2>
   <div class="section-heading__aside"><p class="section-heading__lead">延期・中止となった試合は、その旨を表示します。会場・時間は変更になる場合があります。</p></div>
-</header><div class="filter-bar" data-filter-bar="fixtures" data-js-only role="group" aria-label="カテゴリーで絞り込む">
+</header><figure class="schedule-calendar" data-reveal>
+  <figcaption class="schedule-calendar__head">
+    <span class="schedule-calendar__icon" aria-hidden="true"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+    <span class="schedule-calendar__text">
+      <span class="schedule-calendar__title">試合・練習カレンダー<span class="schedule-calendar__sample">サンプル：祝日カレンダー</span></span>
+      <span class="schedule-calendar__lead">練習・試合・イベントの予定を月表示で確認できます。</span>
+    </span>
+    <a class="schedule-calendar__open" href="https://calendar.google.com/calendar/u/0/embed?src=ja.japanese%23holiday%40group.v.calendar.google.com&amp;ctz=Asia%2FTokyo&amp;hl=ja" target="_blank" rel="noopener noreferrer">Google カレンダーで開く<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg><span class="visually-hidden">（新しいタブで開きます）</span></a>
+  </figcaption>
+  <div class="schedule-calendar__frame">
+    <!-- TODO: クラブ専用カレンダーができたら calendarId を差し替えてください -->
+    <iframe src="https://calendar.google.com/calendar/embed?src=ja.japanese%23holiday%40group.v.calendar.google.com&amp;ctz=Asia%2FTokyo&amp;hl=ja&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTabs=0&amp;showCalendars=0&amp;showTz=0&amp;color=%230054a7" title="試合・練習カレンダー（Google カレンダー）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</figure><div class="filter-bar" data-filter-bar="fixtures" data-js-only role="group" aria-label="カテゴリーで絞り込む">
   <button class="filter-bar__chip is-active" type="button" data-filter-value="all" aria-pressed="true">すべて</button>
-  <button class="filter-bar__chip" type="button" data-filter-value="u12" aria-pressed="false">U-12</button><button class="filter-bar__chip" type="button" data-filter-value="u15" aria-pressed="false">U-15</button><button class="filter-bar__chip" type="button" data-filter-value="u18" aria-pressed="false">U-18</button>
+  <button class="filter-bar__chip" type="button" data-filter-value="u12" aria-pressed="false">U-12</button><button class="filter-bar__chip" type="button" data-filter-value="u18" aria-pressed="false">U-18</button>
 </div>
 <p class="visually-hidden" role="status" aria-live="polite" data-filter-status="fixtures"></p>
 <div data-filter-scope="fixtures" class="stack stack--l">
@@ -315,21 +328,6 @@
   <dl class="match-card__details">
     <div><dt><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="visually-hidden">日付</span></dt><dd><time datetime="2026-11-23T11:00"><span class="match-card__day tabular">11.23</span><span class="match-card__weekday">（月）</span><span class="tabular">11:00</span></time></dd></div>
     <div><dt><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.25"/></svg><span class="visually-hidden">会場</span></dt><dd>サンプル学園グラウンド</dd></div>
-  </dl>
-</article></li><li data-filter-item="u15"><article class="card match-card">
-  <div class="match-card__head">
-    <p class="match-card__competition"><span class="match-card__category" lang="en">U-15</span>サンプル地区リーグ <span class="match-card__round">第9節</span></p>
-    <div class="cluster match-card__badges">
-      
-      <span class="badge badge--royal">開催予定</span>
-    </div>
-  </div>
-  <h3 class="match-card__fixture"><span class="match-card__team match-card__team--home"><span class="crest crest--club" aria-hidden="true">SFC</span><span class="match-card__team-name">サンプルFC</span></span>
-    <span class="match-card__center"><span class="match-card__vs" lang="en"> VS </span></span>
-    <span class="match-card__team match-card__team--away"><span class="crest" aria-hidden="true">MDF</span><span class="match-card__team-name">みなと台FC</span></span></h3>
-  <dl class="match-card__details">
-    <div><dt><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="visually-hidden">日付</span></dt><dd><time datetime="2026-11-29T10:00"><span class="match-card__day tabular">11.29</span><span class="match-card__weekday">（日）</span><span class="tabular">10:00</span></time></dd></div>
-    <div><dt><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.25"/></svg><span class="visually-hidden">会場</span></dt><dd>サンプル市立総合グラウンド</dd></div>
   </dl>
 </article></li></ul>
   </section><section class="match-month" aria-labelledby="fixtures-m1" data-filter-section>

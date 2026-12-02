@@ -51,7 +51,7 @@ export function BaseLayout({ meta, body, bodyClass, styles = [] }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${site.fonts.stylesheet}">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css${process.env.ASSET_VERSION ? `?v=${process.env.ASSET_VERSION}` : ''}">
   ${styles.map((href) => html`<link rel="stylesheet" href="${href}">`)}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script type="module" src="/assets/main.js"></script>

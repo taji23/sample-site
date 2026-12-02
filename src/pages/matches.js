@@ -1,5 +1,6 @@
 // @ts-check
 import { ContentSection } from '../components/AnimatedSection.js';
+import { ScheduleCalendar } from '../components/ScheduleCalendar.js';
 import { FilterBar } from '../components/FilterBar.js';
 import { MatchCard } from '../components/MatchCard.js';
 import { StandingsTable } from '../components/StandingsTable.js';
@@ -109,7 +110,7 @@ function renderFixtures() {
     en: 'Upcoming',
     title: '開催予定の試合',
     lead: '延期・中止となった試合は、その旨を表示します。会場・時間は変更になる場合があります。',
-    children: MatchTimeline({ list, id: 'fixtures', empty: '現在、公開中の試合予定はありません。' }),
+    children: html`${ScheduleCalendar({ title: '試合・練習カレンダー' })}${MatchTimeline({ list, id: 'fixtures', empty: '現在、公開中の試合予定はありません。' })}`,
   });
 
   return SubPage({

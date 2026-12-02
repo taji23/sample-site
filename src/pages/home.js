@@ -8,6 +8,7 @@ import { NewsCard } from '../components/NewsCard.js';
 import { NextMatch } from '../components/NextMatch.js';
 import { Pathway } from '../components/Pathway.js';
 import { RecruitmentBanner } from '../components/RecruitmentBanner.js';
+import { ScheduleCalendar } from '../components/ScheduleCalendar.js';
 import { SchoolCard } from '../components/SchoolCard.js';
 import { SectionHeading } from '../components/SectionHeading.js';
 import { SocialFeed } from '../components/SocialFeed.js';
@@ -127,6 +128,7 @@ function ResultsSection() {
       </div>`
       }
     </div>
+    <div class="home-results__calendar">${ScheduleCalendar({ dark: true, title: '試合・練習スケジュール' })}</div>
   </div>
 </section>`;
 }

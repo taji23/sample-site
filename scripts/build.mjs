@@ -5,6 +5,7 @@
  *   - copies page-only CSS and public/ assets
  *   - renders every route to dist/<path>/index.html
  */
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +42,9 @@ async function bundleCss() {
     SITE_CSS.map(async (file) => `/* ${file} */\n${await readFile(join(src, file), 'utf8')}`),
   );
   await mkdir(join(dist, 'assets'), { recursive: true });
-  await writeFile(join(dist, 'assets', 'site.css'), parts.join('\n'));
+  const css = parts.join('\n');
+  process.env.ASSET_VERSION = createHash('sha1').update(css).digest('hex').slice(0, 8);
+  await writeFile(join(dist, 'assets', 'site.css'), css);
   await Promise.all(
     Object.entries(PAGE_CSS).map(([out, file]) => cp(join(src, file), join(dist, 'assets', out))),
   );

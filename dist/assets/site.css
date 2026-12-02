@@ -1665,6 +1665,159 @@ time,
   }
 }
 
+/* ---- Schedule calendar (Google Calendar embed) --------------------------- */
+
+.schedule-calendar {
+  margin: 0 0 var(--space-2xl);
+  border-top: 4px solid var(--color-accent);
+  background: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-line), 0 18px 40px -24px color-mix(in srgb, var(--brand-navy) 45%, transparent);
+}
+
+.schedule-calendar__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-tint);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.schedule-calendar__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  color: var(--brand-white);
+  background: var(--brand-navy);
+}
+
+.schedule-calendar__text {
+  display: grid;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.schedule-calendar__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-xs);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+}
+
+.schedule-calendar__sample {
+  padding: 0.1em 0.6em;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--color-accent-text);
+  border: 1px solid currentColor;
+}
+
+.schedule-calendar__lead {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+.schedule-calendar__open {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  justify-self: start;
+  min-height: 2.75rem;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-action);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s ease;
+}
+
+.schedule-calendar__open:hover {
+  color: var(--color-action-hover);
+}
+
+.schedule-calendar__open:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 48em) {
+  .schedule-calendar__head {
+    grid-template-columns: auto 1fr auto;
+    padding-inline: var(--space-l);
+  }
+
+  .schedule-calendar__open {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
+
+.schedule-calendar__frame {
+  position: relative;
+  height: clamp(28rem, 62vw, 40rem);
+  background: var(--brand-white);
+}
+
+.schedule-calendar__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.schedule-calendar--dark {
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.6);
+}
+
+.schedule-calendar--dark .schedule-calendar__icon {
+  color: var(--brand-navy);
+  background: var(--brand-gold);
+}
+
+.home-results__calendar {
+  margin-top: var(--space-2xl);
+}
+
+.home-results__calendar .schedule-calendar {
+  margin-bottom: 0;
+}
+
+.schedule-calendar--dark .schedule-calendar__head {
+  background: var(--color-dark-bg-raised);
+  border-bottom-color: var(--color-dark-line);
+}
+
+.schedule-calendar--dark .schedule-calendar__title {
+  color: var(--color-dark-text);
+}
+
+.schedule-calendar--dark .schedule-calendar__sample {
+  color: var(--brand-gold);
+}
+
+.schedule-calendar--dark .schedule-calendar__lead {
+  color: var(--color-dark-text-muted);
+}
+
+.schedule-calendar--dark .schedule-calendar__open {
+  color: var(--color-dark-text);
+}
+
+.schedule-calendar--dark .schedule-calendar__open:hover {
+  color: var(--brand-gold);
+}
+
+.schedule-calendar--dark .schedule-calendar__open:focus-visible {
+  outline-color: var(--color-dark-focus);
+}
+
 /* styles/chrome.css */
 /* ==========================================================================
    Site chrome: header + mega menu, mobile navigation, footer, sticky CTA,
